@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/calculator.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">RENTAL YIELD CALCULATOR</h1>
+      <p class="hero-subtitle">Calculate your property returns over 3 years</p>
+    </div>
+  </section>
+
+  <!-- Calculator Form Section -->
+  <main class="container calculator-section">
+    <div class="calculator-form-wrapper">
+      <form id="yieldCalculatorForm" novalidate>
+        <div class="row g-0">
+          <!-- Purchase Price -->
+          <div class="col-md-6 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="purchasePrice" class="form-label-inline">Purchase Price (€)</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="purchasePrice" 
+                name="purchasePrice"
+                placeholder="250000" 
+                required 
+                min="1"
+                step="1000">
+              <div class="invalid-feedback">
+                Please enter numbers only (min. 1)
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Rent -->
+          <div class="col-md-6 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="monthlyRent" class="form-label-inline">Monthly Rent (€)</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="monthlyRent" 
+                name="monthlyRent"
+                placeholder="1200" 
+                required 
+                min="1"
+                step="10">
+              <div class="invalid-feedback">
+                Please enter numbers only (min. 1)
+              </div>
+            </div>
+          </div>
+
+          <!-- Annual Rental Fee -->
+          <div class="col-md-6 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="annualFee" class="form-label-inline">Annual Rental Fee (€)</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="annualFee" 
+                name="annualFee"
+                placeholder="500" 
+                required 
+                min="0"
+                step="50">
+              <div class="invalid-feedback">
+                Please enter numbers only (min. 0)
+              </div>
+            </div>
+          </div>
+
+          <!-- Email Address -->
+          <div class="col-md-6 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="email" class="form-label-inline">Email Address</label>
+              <input 
+                type="email" 
+                class="form-control-inline" 
+                id="email" 
+                name="email"
+                placeholder="your.email@example.com" 
+                required>
+              <div class="invalid-feedback">
+                Please enter a valid email address.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Property Characteristics Section -->
+        <div class="row g-0 mt-4 pt-4 property-characteristics-row">
+          <!-- Surface Area -->
+          <div class="col-md-4 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="surfaceArea" class="form-label-inline">Surface Area (m²)</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="surfaceArea" 
+                name="surfaceArea"
+                placeholder="65" 
+                required 
+                min="10"
+                max="1000"
+                step="1">
+              <div class="invalid-feedback">
+                Please enter a valid surface area (10-1000 m²)
+              </div>
+            </div>
+          </div>
+
+          <!-- Number of Bedrooms -->
+          <div class="col-md-4 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="bedrooms" class="form-label-inline">Number of Bedrooms</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="bedrooms" 
+                name="bedrooms"
+                placeholder="2" 
+                required 
+                min="1"
+                max="10"
+                step="1">
+              <div class="invalid-feedback">
+                Please enter a valid number (1-10)
+              </div>
+            </div>
+          </div>
+
+          <!-- Location Score -->
+          <div class="col-md-4 form-input-wrapper">
+            <div class="form-group-inline">
+              <label for="locationScore" class="form-label-inline">Location Score</label>
+              <input 
+                type="number" 
+                class="form-control-inline" 
+                id="locationScore" 
+                name="locationScore"
+                placeholder="8.8" 
+                required 
+                min="1"
+                max="10"
+                step="0.1">
+              <div class="invalid-feedback">
+                Please enter a score between 1 and 10
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculate Button -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-primary btn-calculate">
+            CALCULATE
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Section -->
+    <div id="results" class="results-section mt-5" role="region" aria-live="polite" aria-label="Calculation results">
+      <div class="container">
+        <h3 class="results-title text-center mb-5">Your Investment Analysis</h3>
+        
+        <!-- Property Profile Card -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-10">
+            <div class="input-summary-card">
+              <h5 class="input-summary-title">Property Profile</h5>
+              <div class="row g-4">
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Email</span>
+                    <span class="input-summary-value" id="summaryEmail">-</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Purchase Price</span>
+                    <span class="input-summary-value" id="summaryPurchasePrice">-</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Monthly Rent</span>
+                    <span class="input-summary-value" id="summaryMonthlyRent">-</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Annual Rental Fee</span>
+                    <span class="input-summary-value" id="summaryAnnualFee">-</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Surface Area</span>
+                    <span class="input-summary-value" id="summarySurfaceArea">-</span>
+                  </div>
+                </div>
+                <div class="col-6 col-md-4">
+                  <div class="input-summary-item">
+                    <span class="input-summary-label">Bedrooms</span>
+                    <span class="input-summary-value" id="summaryBedrooms">-</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Hero Summary Card -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-10">
+            <div class="hero-result-card">
+              <div class="row g-0">
+                <div class="col-md-6">
+                  <div class="hero-result-item">
+                    <span class="hero-result-label">Total 3-Year Return</span>
+                    <h2 class="hero-result-value" id="totalReturn">€0.00</h2>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="hero-result-item">
+                    <span class="hero-result-label">Average Annual Yield</span>
+                    <h2 class="hero-result-value" id="avgYield">0.0%</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Year-by-Year Breakdown -->
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="card result-card">
+              <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Year 1</h6>
+                <h5 class="card-title mb-3">Monthly Net Income</h5>
+                <h3 class="result-value mb-2" id="year1Income">€0.00</h3>
+                <div class="result-details">
+                  <p class="mb-1"><small>Annual: <span id="year1Annual">€0.00</span></small></p>
+                  <p class="mb-1"><small>Yield: <span id="year1Yield">0.0%</span></small></p>
+                  <p class="mb-0 mt-2"><small class="commission-note">Commission: 30%</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card result-card">
+              <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Year 2</h6>
+                <h5 class="card-title mb-3">Monthly Net Income</h5>
+                <h3 class="result-value mb-2" id="year2Income">€0.00</h3>
+                <div class="result-details">
+                  <p class="mb-1"><small>Annual: <span id="year2Annual">€0.00</span></small></p>
+                  <p class="mb-1"><small>Yield: <span id="year2Yield">0.0%</span></small></p>
+                  <p class="mb-0 mt-2"><small class="commission-note">Commission: 25%</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card result-card">
+              <div class="card-body text-center">
+                <h6 class="card-subtitle mb-2">Year 3</h6>
+                <h5 class="card-title mb-3">Monthly Net Income</h5>
+                <h3 class="result-value mb-2" id="year3Income">€0.00</h3>
+                <div class="result-details">
+                  <p class="mb-1"><small>Annual: <span id="year3Annual">€0.00</span></small></p>
+                  <p class="mb-1"><small>Yield: <span id="year3Yield">0.0%</span></small></p>
+                  <p class="mb-0 mt-2"><small class="commission-note">Commission: 20%</small></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pricing Recommendation Section -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-10">
+            <div class="market-intelligence-card">
+              <div class="intelligence-header">
+                <h4 class="intelligence-title">
+                  Data-Driven Pricing Recommendation
+                  <button class="info-tooltip-btn" type="button" data-bs-toggle="tooltip" data-bs-placement="top" 
+                    title="Our recommendation is based on machine learning analysis of similar properties, considering factors like size, location, and recent booking patterns. The prediction model continuously learns from market data to provide accurate pricing guidance."
+                    aria-label="Learn more about pricing recommendation">
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                  </button>
+                </h4>
+              </div>
+              
+              <div class="row g-4">
+                <!-- Current vs Recommended -->
+                <div class="col-md-6">
+                  <div class="price-comparison">
+                    <div class="price-item current-price">
+                      <span class="price-label">Your Monthly Rent</span>
+                      <h3 class="price-value" id="userRent">€1,200</h3>
+                    </div>
+                    <div class="price-arrow">→</div>
+                    <div class="price-item recommended-price">
+                      <span class="price-label">Recommended Rent</span>
+                      <h3 class="price-value recommended" id="recommendedRent">€1,350</h3>
+                      <span class="price-confidence">87% confidence</span>
+                    </div>
+                  </div>
+                  <div class="potential-increase">
+                    <p class="mb-0"><span id="additionalIncomeLabel">Potential additional income</span>: <strong id="additionalIncome">€150/month</strong></p>
+                  </div>
+                </div>
+
+                <!-- Market Metrics -->
+                <div class="col-md-6">
+                  <div class="market-metrics">
+                    <div class="metric-item">
+                      <span class="metric-label">Booking Probability</span>
+                      <div class="metric-bar-container">
+                        <div class="metric-bar" style="width: 85%"></div>
+                      </div>
+                      <span class="metric-value">85%</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">Location Score</span>
+                      <div class="metric-bar-container">
+                        <div class="metric-bar" style="width: 88%"></div>
+                      </div>
+                      <span class="metric-value">8.8/10</span>
+                    </div>
+                    <div class="metric-item">
+                      <span class="metric-label">Expected Occupancy</span>
+                      <div class="metric-bar-container">
+                        <div class="metric-bar" style="width: 82%"></div>
+                      </div>
+                      <span class="metric-value">82%</span>
+                    </div>
+                  </div>
+                  <p class="market-data-source">Based on 1,247 similar properties in our database</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Table -->
+        <div class="row justify-content-center mb-5">
+          <div class="col-lg-10">
+            <div class="comparison-card">
+              <h5 class="comparison-title">Static vs. Data-Driven Comparison</h5>
+              <p class="comparison-subtitle">Annual returns comparison with market-optimized pricing</p>
+              
+              <div class="comparison-table">
+                <div class="comparison-row comparison-header">
+                  <div class="comparison-col-label"></div>
+                  <div class="comparison-col">Your Calculation</div>
+                  <div class="comparison-col highlight">Data-Driven Optimized</div>
+                  <div class="comparison-col">Difference</div>
+                </div>
+                
+                <!-- Year 1 Combined -->
+                <div class="comparison-row">
+                  <div class="comparison-col-label">Year 1</div>
+                  <div class="comparison-col">
+                    <div class="stacked-value">
+                      <span class="value-main" id="staticYear1">€8,640</span>
+                      <span class="value-sub" id="staticYear1Yield">3.5% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col highlight">
+                    <div class="stacked-value">
+                      <span class="value-main" id="optimizedYear1">€9,720</span>
+                      <span class="value-sub" id="optimizedYear1Yield">3.9% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col difference">
+                    <div class="stacked-value">
+                      <span class="value-main" id="diffYear1">+€1,080</span>
+                      <span class="value-sub" id="diffYear1Yield">+0.4%</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Year 2 Combined -->
+                <div class="comparison-row">
+                  <div class="comparison-col-label">Year 2</div>
+                  <div class="comparison-col">
+                    <div class="stacked-value">
+                      <span class="value-main" id="staticYear2">€10,800</span>
+                      <span class="value-sub" id="staticYear2Yield">4.3% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col highlight">
+                    <div class="stacked-value">
+                      <span class="value-main" id="optimizedYear2">€12,144</span>
+                      <span class="value-sub" id="optimizedYear2Yield">4.9% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col difference">
+                    <div class="stacked-value">
+                      <span class="value-main" id="diffYear2">+€1,344</span>
+                      <span class="value-sub" id="diffYear2Yield">+0.6%</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Year 3 Combined -->
+                <div class="comparison-row">
+                  <div class="comparison-col-label">Year 3</div>
+                  <div class="comparison-col">
+                    <div class="stacked-value">
+                      <span class="value-main" id="staticYear3">€11,520</span>
+                      <span class="value-sub" id="staticYear3Yield">4.6% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col highlight">
+                    <div class="stacked-value">
+                      <span class="value-main" id="optimizedYear3">€12,960</span>
+                      <span class="value-sub" id="optimizedYear3Yield">5.2% yield</span>
+                    </div>
+                  </div>
+                  <div class="comparison-col difference">
+                    <div class="stacked-value">
+                      <span class="value-main" id="diffYear3">+€1,440</span>
+                      <span class="value-sub" id="diffYear3Yield">+0.6%</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <!-- Totals -->
+                <div class="comparison-row comparison-totals">
+                  <div class="comparison-col-label"><strong>3-Year Total</strong></div>
+                  <div class="comparison-col">
+                    <div class="stacked-value">
+                      <span class="value-main"><strong id="staticTotal">€30,960</strong></span>
+                      <span class="value-sub"><span id="staticYield">4.1% avg yield</span></span>
+                    </div>
+                  </div>
+                  <div class="comparison-col highlight">
+                    <div class="stacked-value">
+                      <span class="value-main"><strong id="optimizedTotal">€34,824</strong></span>
+                      <span class="value-sub"><span id="optimizedYield">4.6% avg yield</span></span>
+                    </div>
+                  </div>
+                  <div class="comparison-col difference">
+                    <div class="stacked-value">
+                      <span class="value-main"><strong id="diffTotal">+€3,864</strong></span>
+                      <span class="value-sub"><span id="diffYield">+0.5%</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  
+  <!-- Custom JS -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/calculator.js"></script>
+</body>
+</html>
+

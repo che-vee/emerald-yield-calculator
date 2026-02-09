@@ -1,0 +1,66 @@
+EXPLORATORY DATA ANALYSIS REPORT
+Generated: 2026-02-08T23:50:39.856Z
+Dataset: 2025_booking_history.csv
+
+============================================================
+
+DATASET OVERVIEW
+- Total records: 36500 (property-day combinations)
+- Unique properties: 50
+- Date range: 2022-01-01 to 2023-12-31 (728 days)
+- Days tracked per property: 730
+- Structure: Time-series data (each property tracked daily)
+
+FEATURE STATISTICS
+Surface Area (m²): Mean: 68.3, Range: 20.0-119.0
+Bedrooms: Mean: 2.3, Range: 1.0-4.0
+Location Score: Mean: 8.0, Range: 6.1-10.0
+Listing Price (€): Mean: 213.8, Range: 35-716, Outliers: 259
+
+BOOKING ANALYSIS
+Overall occupancy rate: 42.5%
+By bedrooms: 1-bed: 42.7%, 2-bed: 41.9%, 3-bed: 48.9%, 4-bed: 39.4%
+
+DATA QUALITY
+⚠️ Issues: Listing Price (€): 259 outliers
+
+MODEL 1: DAILY PRICE PREDICTION
+Correlations with listing_price:
+- Surface Area (m²): 0.84 (strong positive)
+- Bedrooms: 0.82 (strong positive)
+- Location Score: -0.08 (weak negative)
+
+MODEL 2: OCCUPANCY/BOOKING PREDICTION
+Correlations with is_booked:
+- Surface Area (m²): -0.01 (weak negative)
+- Bedrooms: -0.01 (weak negative (more bedrooms → lower booking))
+- Location Score: 0.12 (weak positive)
+- Listing Price (€): 0.14 (weak positive (higher price → higher booking))
+
+MONTHLY REVENUE ESTIMATE
+1-bedroom: €103/night × 42.7% occupancy = €1322/month
+2-bedroom: €190/night × 41.9% occupancy = €2386/month
+3-bedroom: €281/night × 48.9% occupancy = €4121/month
+4-bedroom: €340/night × 39.4% occupancy = €4015/month
+
+
+KEY INSIGHTS
+1. Price strongly correlated with: Surface Area (m²), Bedrooms
+2. Booking influenced by: Listing Price (€) (0.14), Location Score (0.12)
+3. Higher-priced properties have HIGHER booking rates (quality/demand signal)
+4. 3-bedroom properties generate highest revenue (€4121/month)
+
+RECOMMENDATIONS FOR MODELING
+✓ Build two separate models:
+✓   • Model 1: Price prediction (surface_m2, bedrooms → listing_price)
+✓   • Model 2: Occupancy prediction (listing_price, location_score → is_booked)
+✓   • Final: Monthly Revenue = Price × 30 × Occupancy
+✓ Model 1: Use linear regression (strong linear correlations)
+✓ Model 2: Use logistic regression or ensemble (weak correlations)
+✓ Model 2: Add time features (day_of_week, month, season)
+✓ Use time-based train/test split (preserve time ordering)
+✓ Investigate 259 price outliers before modeling
+
+============================================================
+
+END OF REPORT

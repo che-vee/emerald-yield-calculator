@@ -1,0 +1,22 @@
+{
+  "type": "OccupancyStatistics",
+  "purpose": "Historical average occupancy rates for baseline predictions",
+  "version": "1.0.0",
+  "calculatedOn": "2026-02-09T00:00:02.897Z",
+  "dataSource": "2025_booking_history.csv",
+  "statistics": {
+    "overallAverageOccupancy": 0.4248,
+    "minOccupancy": 0.3123,
+    "maxOccupancy": 0.5247,
+    "byBedrooms": {
+      "1": 0.42722602739726023,
+      "2": 0.4186888454011742,
+      "3": 0.48864970645792566,
+      "4": 0.39409905163329817
+    },
+    "sampleSize": 50,
+    "totalPropertyDays": 36500,
+    "avgDaysPerProperty": 730
+  },
+  "recommendation": "Use overallAverageOccupancy as baseline prediction (property features have weak correlation with occupancy)"
+}

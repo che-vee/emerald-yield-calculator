@@ -1,0 +1,686 @@
+/* ============================================
+   ADMIN DASHBOARD STYLES
+
+   ============================================ */
+
+/* Search Bar */
+.admin-search-wrapper {
+  margin: 0;
+}
+
+.search-container {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--soft-grey);
+  font-size: 1.125rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.search-input {
+  font-family: 'Noto Sans', sans-serif;
+  border: 1px solid #E8E4DF;
+  border-radius: 4px;
+  padding: 1rem 1.25rem 1rem 3.25rem;
+  font-size: 0.9375rem;
+  color: var(--charcoal);
+  background-color: var(--warm-white);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 100%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.search-input::placeholder {
+  color: var(--stone);
+  font-weight: 300;
+}
+
+.search-input:focus {
+  border-color: var(--emerald-primary);
+  box-shadow: 0 0 0 3px rgba(0, 160, 98, 0.1), 0 2px 8px rgba(0, 0, 0, 0.05);
+  outline: none;
+  background-color: var(--warm-white);
+}
+
+.search-input:focus + .search-icon,
+.search-container:focus-within .search-icon {
+  color: var(--emerald-primary);
+}
+
+/* Total Simulations Badge */
+.total-simulations-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background: var(--warm-white);
+  border: 1px solid #E8E4DF;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.badge-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft-grey);
+  font-weight: 500;
+}
+
+.badge-count {
+  font-family: 'Louize', serif;
+  font-size: 2rem;
+  color: var(--emerald-primary);
+  font-weight: normal;
+  line-height: 1;
+}
+
+/* Export Button */
+.btn-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--emerald-primary);
+  color: var(--warm-white);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.btn-export:hover {
+  background: var(--emerald-dark);
+  box-shadow: 0 4px 12px rgba(0, 160, 98, 0.2);
+}
+
+.btn-export:active {
+  transform: translateY(0);
+}
+
+.btn-export i {
+  font-size: 1rem;
+}
+
+/* Desktop Table View */
+.desktop-view {
+  display: block;
+  margin-bottom: var(--spacing-lg);
+}
+
+.mobile-view {
+  display: none;
+}
+
+.admin-table {
+  background-color: var(--warm-white);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  margin-bottom: 0;
+  border: 1px solid #E8E4DF;
+  border-bottom: none !important;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* Override Bootstrap's default bottom border on last element */
+.admin-table > :not(caption) > *:last-child > * {
+  border-bottom-width: 0 !important;
+}
+
+
+.admin-table thead {
+  background-color: var(--emerald-primary) !important;
+  color: var(--warm-white) !important;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.admin-table thead th {
+  font-family: 'Noto Sans', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.8125rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  padding: 1.125rem 1rem !important;
+  border: none !important;
+  background-color: var(--emerald-primary) !important;
+  color: var(--warm-white) !important;
+  white-space: nowrap !important;
+  vertical-align: middle !important;
+  position: relative;
+}
+
+/* Specific column alignment */
+.admin-table thead th:nth-child(1) { text-align: center; width: 110px; } /* Date */
+.admin-table thead th:nth-child(2) { text-align: left; } /* Email */
+.admin-table thead th:nth-child(3) { text-align: right; width: 130px; } /* Purchase Price */
+.admin-table thead th:nth-child(4) { text-align: right; width: 120px; } /* Monthly Rent */
+.admin-table thead th:nth-child(5) { text-align: right; width: 130px; } /* Recommended */
+.admin-table thead th:nth-child(6) { text-align: right; width: 110px; } /* Annual Fee */
+.admin-table thead th:nth-child(7) { text-align: center; width: 100px; } /* Year 1 */
+.admin-table thead th:nth-child(8) { text-align: center; width: 100px; } /* Year 2 */
+.admin-table thead th:nth-child(9) { text-align: center; width: 100px; } /* Year 3 */
+
+.admin-table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #E8E4DF;
+}
+
+.admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--emerald-pale);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 160, 98, 0.08);
+}
+
+.admin-table tbody td {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  padding: 1rem;
+  vertical-align: middle;
+  color: var(--charcoal);
+}
+
+/* Date cell - centered */
+.admin-table tbody td:nth-child(1) {
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--soft-grey);
+}
+
+.email-cell {
+  font-weight: 500;
+  color: var(--emerald-dark);
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.number-cell {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--charcoal);
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 1rem !important;
+}
+
+/* Recommended Rent Cell with Badge */
+.recommended-cell {
+  text-align: right;
+  padding-right: 1rem !important;
+}
+
+.recommended-value {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.recommended-amount {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+.recommended-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 3px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.recommended-badge.positive {
+  background: var(--emerald-pale);
+  color: var(--emerald-primary);
+}
+
+.recommended-badge.negative {
+  background: var(--error-overlay-10);
+  color: var(--error-red);
+}
+
+.year-cell {
+  background-color: var(--emerald-primary);
+  color: var(--warm-white);
+  text-align: center;
+  padding: 0.75rem 1rem !important;
+  vertical-align: middle;
+}
+
+.year-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.year-data strong {
+  font-size: 1.1rem;
+  font-weight: 700;
+  display: block;
+}
+
+.year-data small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.95;
+  display: block;
+}
+
+.total-cell {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--emerald-primary);
+  text-align: right;
+  white-space: nowrap;
+  padding-right: 1.5rem !important;
+}
+
+.date-cell {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  font-weight: 500;
+  color: var(--charcoal);
+  padding-left: 1rem !important;
+}
+
+/* Mobile Card View */
+.admin-card {
+  background: var(--warm-white);
+  border: 1px solid #E8E4DF;
+  border-left: 3px solid var(--emerald-primary);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  margin-bottom: 0.875rem;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.admin-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 160, 98, 0.1);
+  border-left-width: 4px;
+}
+
+.admin-card .card-header {
+  background-color: #f8f7f5;
+  border-bottom: 1px solid #E8E4DF;
+  padding: 0.75rem 1rem;
+}
+
+.card-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card-email {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--emerald-dark);
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-email i {
+  font-size: 0.875rem;
+  color: var(--emerald-primary);
+  flex-shrink: 0;
+}
+
+.card-email span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-date {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  color: var(--soft-grey);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.card-date i {
+  font-size: 0.75rem;
+}
+
+.admin-card .card-body {
+  padding: 1rem;
+}
+
+/* Key Metrics Grid */
+.card-metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #E8E4DF;
+}
+
+.card-metric-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-metric label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--soft-grey);
+  margin: 0;
+}
+
+.card-metric .metric-value {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+
+.card-recommended {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.card-recommended label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--soft-grey);
+  margin: 0;
+}
+
+.recommended-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.recommended-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.recommended-wrapper .recommended-amount {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--charcoal);
+}
+
+.recommended-wrapper .recommended-badge {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.recommended-wrapper .recommended-badge.positive {
+  background: var(--emerald-pale);
+  color: var(--emerald-primary);
+}
+
+.recommended-wrapper .recommended-badge.negative {
+  background: var(--error-overlay-10);
+  color: var(--error-red);
+}
+
+/* Yield Summary */
+.card-yield-summary {
+  margin-bottom: 0.75rem;
+}
+
+.card-yield-summary label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--soft-grey);
+  margin: 0 0 0.75rem 0;
+  display: block;
+}
+
+.yield-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.yield-item {
+  background-color: var(--emerald-primary);
+  color: var(--warm-white);
+  border-radius: 4px;
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  text-align: center;
+}
+
+.yield-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.9;
+}
+
+.yield-value {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.yield-amount {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.95;
+}
+
+
+
+/* ============================================
+   RESPONSIVE - MOBILE VIEW
+   ============================================ */
+
+@media (max-width: 768px) {
+  /* Hide desktop table */
+  .desktop-view {
+    display: none;
+  }
+  
+  /* Show mobile cards */
+  .mobile-view {
+    display: block;
+  }
+  
+  .admin-search-wrapper {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .search-input {
+    padding: 0.875rem 1rem 0.875rem 3rem !important;
+    font-size: 0.9375rem;
+  }
+  
+  .search-icon {
+    left: 1rem;
+    font-size: 1rem;
+  }
+  
+}
+
+@media (max-width: 576px) {
+  .search-input {
+    padding: 0.75rem 0.875rem 0.75rem 2.75rem !important;
+    font-size: 0.875rem;
+  }
+  
+  .search-icon {
+    left: 0.875rem;
+    font-size: 0.9375rem;
+  }
+  
+  .admin-card .card-header {
+    padding: 0.625rem 0.875rem;
+  }
+  
+  .card-email {
+    font-size: 0.8125rem;
+  }
+  
+  .card-date {
+    font-size: 0.6875rem;
+  }
+  
+  .admin-card .card-body {
+    padding: 0.875rem;
+  }
+  
+  .card-metrics-grid {
+    gap: 0.75rem;
+    margin-bottom: 0.875rem;
+    padding-bottom: 0.875rem;
+  }
+  
+  .card-metric-group {
+    gap: 0.625rem;
+  }
+  
+  .card-metric .metric-value {
+    font-size: 0.9375rem;
+  }
+  
+  .recommended-wrapper .recommended-amount {
+    font-size: 0.9375rem;
+  }
+  
+  .yield-item {
+    padding: 0.625rem 0.375rem;
+  }
+  
+  .yield-value {
+    font-size: 1rem;
+  }
+  
+  .yield-amount {
+    font-size: 0.625rem;
+  }
+}
+
+/* Empty state styles */
+.empty-state {
+  pointer-events: none;
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  color: #d0d0d0;
+}
+
+.empty-state-row {
+  pointer-events: none;
+}
+
+/* ============================================
+   TABLE RESPONSIVENESS
+   Medium screens - adjust column widths
+   ============================================ */
+
+@media (min-width: 769px) and (max-width: 1400px) {
+  .admin-table {
+    font-size: 0.85rem;
+  }
+  
+  .admin-table thead th {
+    font-size: 0.7rem !important;
+    padding: 1rem 0.75rem !important;
+  }
+  
+  .admin-table tbody td {
+    font-size: 0.85rem;
+    padding: 0.875rem 0.5rem;
+  }
+  
+  .email-cell {
+    max-width: 180px;
+  }
+  
+  .year-cell {
+    padding: 0.6rem 0.75rem !important;
+  }
+  
+  .year-data strong {
+    font-size: 0.95rem;
+  }
+  
+  .year-data small {
+    font-size: 0.7rem;
+  }
+  
+  .number-cell,
+  .total-cell {
+    font-size: 0.85rem;
+    padding-right: 1rem !important;
+  }
+}

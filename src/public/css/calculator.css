@@ -1,0 +1,907 @@
+/* ============================================
+   CALCULATOR STYLES
+   ============================================ */
+
+/* ============================================
+   CALCULATOR FORM SECTION
+   ============================================ */
+
+.calculator-section {
+  padding-bottom: var(--spacing-xxl);
+}
+
+.calculator-form-wrapper {
+  background: var(--warm-white);
+  border-radius: 4px;
+  padding: 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.calculator-form-wrapper form > .row {
+  margin: 1.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Form Grid */
+.form-input-wrapper {
+  border-right: 1px solid #E8E4DF;
+  border-bottom: 1px solid #E8E4DF;
+  padding: 0;
+  position: relative;
+  background: var(--warm-white);
+  transition: background-color 0.3s ease;
+}
+
+.form-input-wrapper:nth-child(2n) {
+  border-right: none;
+}
+
+.form-input-wrapper:nth-last-child(-n+2) {
+  border-bottom: none;
+}
+
+/* Property Characteristics Row */
+.property-characteristics-row {
+  border-top: 1px solid #E8E4DF;
+}
+
+.property-characteristics-row .form-input-wrapper {
+  border-bottom: none;
+}
+
+.property-characteristics-row .form-input-wrapper:first-child,
+.property-characteristics-row .form-input-wrapper:nth-child(2) {
+  border-right: 1px solid #E8E4DF;
+}
+
+.property-characteristics-row .form-input-wrapper:last-child {
+  border-right: none;
+}
+
+.form-input-wrapper:hover {
+  background-color: transparent;
+}
+
+.form-input-wrapper:focus-within {
+  background-color: transparent;
+  z-index: 1;
+}
+
+.form-group-inline {
+  padding: 2.5rem 2rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.form-label-inline {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--soft-grey);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.form-input-wrapper:focus-within .form-label-inline {
+  color: var(--emerald-primary);
+}
+
+.form-control-inline {
+  font-family: 'Noto Sans', sans-serif;
+  border: none;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  padding: 0.625rem 0;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--charcoal);
+  background-color: transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1.5;
+  box-shadow: none;
+  width: 100%;
+}
+
+.form-control-inline::placeholder {
+  color: #C9C5BE;
+  font-size: 1.125rem;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  transition: opacity 0.3s ease;
+}
+
+.form-control-inline:focus::placeholder {
+  opacity: 0.5;
+}
+
+.form-control-inline:focus {
+  border-bottom-color: var(--emerald-primary);
+  outline: none;
+  box-shadow: none;
+  background-color: transparent;
+  transform: translateY(-1px);
+}
+
+.form-control-inline:hover:not(:focus) {
+  border-bottom-color: #E8E4DF;
+}
+
+/* Invalid state */
+.form-control-inline.is-invalid {
+  border-bottom-color: var(--error-red);
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+
+.form-control-inline.is-invalid ~ .invalid-feedback {
+  display: block;
+}
+
+/* Calculate Button */
+.calculator-form-wrapper .text-center {
+  padding: 2rem 2.5rem 2.5rem;
+  background: linear-gradient(to bottom, transparent, rgba(0, 160, 98, 0.015));
+  margin: 0 1.5rem 1.5rem;
+  border-radius: 0 0 2px 2px;
+}
+
+.btn-calculate {
+  padding: 1.125rem 4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  border-radius: 4px;
+  background: var(--emerald-primary);
+  border: none;
+  color: var(--warm-white);
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 6px rgba(0, 160, 98, 0.12);
+}
+
+.btn-calculate:hover {
+  background: var(--emerald-dark);
+}
+
+.btn-calculate:active {
+  background: var(--emerald-dark);
+}
+
+.btn-calculate:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   RESULTS SECTION
+   ============================================ */
+
+#results {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: var(--spacing-xl);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-section {
+  padding: var(--spacing-xl) 0;
+}
+
+.results-title {
+  font-family: 'Louize', serif;
+  font-size: 2.5rem;
+  font-weight: normal;
+  color: var(--emerald-primary);
+  letter-spacing: 0.03em;
+}
+
+/* Hero Result Card */
+.hero-result-card {
+  background: var(--emerald-primary);
+  border-radius: 4px;
+  padding: 3rem 2rem;
+  box-shadow: 0 2px 8px rgba(0, 160, 98, 0.15);
+  margin-bottom: var(--spacing-lg);
+}
+
+.hero-result-item {
+  text-align: center;
+  padding: 1rem;
+}
+
+.hero-result-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.85);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.hero-result-value {
+  font-family: 'Louize', serif;
+  font-size: 3rem;
+  font-weight: normal;
+  color: var(--warm-white);
+  margin: 0;
+  line-height: 1;
+}
+
+/* Input Summary Card */
+.input-summary-card {
+  background: var(--warm-white);
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  border: 1px solid #E8E4DF;
+  transition: var(--transition-smooth);
+}
+
+.input-summary-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 160, 98, 0.08);
+  transform: translateY(-2px);
+}
+
+.input-summary-title {
+  font-family: 'Louize', serif;
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: var(--emerald-primary);
+  letter-spacing: 0.02em;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.input-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.input-summary-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft-grey);
+  font-weight: 500;
+}
+
+.input-summary-value {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--charcoal);
+  font-weight: 400;
+}
+
+/* Result Cards (Year breakdown) */
+.result-card {
+  background: var(--warm-white);
+  border: 1px solid #E8E4DF;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  transition: var(--transition-smooth);
+  height: 100%;
+}
+
+.result-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 160, 98, 0.08);
+  transform: none;
+}
+
+.result-card .card-body {
+  padding: 2rem 1.5rem;
+}
+
+.result-card .card-subtitle {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft-grey);
+  font-weight: 500;
+}
+
+.result-card .card-title {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.result-card .result-value {
+  font-family: 'Louize', serif;
+  color: var(--emerald-primary);
+  font-weight: normal;
+  font-size: 2rem;
+}
+
+.result-details {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #E8E4DF;
+}
+
+.result-details small {
+  color: var(--soft-grey);
+  font-size: 0.875rem;
+}
+
+.commission-note {
+  color: var(--emerald-primary) !important;
+  font-weight: 500;
+}
+
+/* Market Intelligence Card */
+.market-intelligence-card {
+  background: var(--warm-white);
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  border: 1px solid #E8E4DF;
+}
+
+.intelligence-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.intelligence-title {
+  font-family: 'Louize', serif;
+  font-size: 1.75rem;
+  font-weight: normal;
+  color: var(--emerald-primary);
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.info-tooltip-btn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: var(--soft-grey);
+  font-size: 1rem;
+  transition: var(--transition-quick);
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-tooltip-btn:hover {
+  color: var(--emerald-primary);
+  transform: scale(1.15);
+}
+
+.info-tooltip-btn:focus {
+  outline: none;
+  color: var(--emerald-primary);
+}
+
+/* Price Comparison */
+.price-comparison {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.price-item {
+  text-align: center;
+  flex: 1;
+}
+
+.price-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft-grey);
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.price-value {
+  font-family: 'Louize', serif;
+  font-size: 1.75rem;
+  font-weight: normal;
+  color: var(--charcoal);
+  margin: 0;
+}
+
+.price-value.recommended {
+  color: var(--emerald-primary);
+}
+
+.price-confidence {
+  font-size: 0.75rem;
+  color: var(--emerald-primary);
+  font-weight: 500;
+  display: block;
+  margin-top: 0.25rem;
+}
+
+.price-arrow {
+  font-size: 2rem;
+  color: var(--emerald-primary);
+  font-weight: 300;
+}
+
+.potential-increase {
+  text-align: center;
+  padding: 1rem;
+  background: var(--emerald-pale);
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+.potential-increase p {
+  font-size: 0.9rem;
+  color: var(--charcoal);
+}
+
+.potential-increase strong {
+  color: var(--emerald-primary);
+  font-weight: 600;
+}
+
+.potential-increase.negative {
+  background: rgba(201, 83, 79, 0.1);
+}
+
+.potential-increase.negative p {
+  color: var(--charcoal);
+}
+
+.potential-increase.negative strong {
+  color: var(--error-red);
+  font-weight: 600;
+}
+
+/* Market Metrics */
+.market-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.metric-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.8125rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.metric-bar-container {
+  height: 8px;
+  background: #E8E4DF;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.metric-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--emerald-primary), var(--emerald-medium));
+  border-radius: 4px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.metric-value {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.875rem;
+  color: var(--emerald-primary);
+  font-weight: 600;
+}
+
+.market-data-source {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #E8E4DF;
+  font-size: 0.8125rem;
+  color: var(--soft-grey);
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 0;
+}
+
+/* Comparison Table */
+.comparison-card {
+  background: var(--warm-white);
+  border-radius: 4px;
+  padding: 2.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.03);
+  border: 1px solid #E8E4DF;
+}
+
+.comparison-title {
+  font-family: 'Louize', serif;
+  font-size: 1.5rem;
+  font-weight: normal;
+  color: var(--emerald-primary);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.comparison-subtitle {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--soft-grey);
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.comparison-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.comparison-row {
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr 1fr;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  align-items: center;
+  border-bottom: 1px solid #E8E4DF;
+}
+
+.comparison-row:last-child {
+  border-bottom: none;
+}
+
+.comparison-row:has(+ .comparison-totals) {
+  border-bottom: none;
+}
+
+.comparison-header {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft-grey);
+  font-weight: 600;
+  background: var(--cream);
+  border-radius: 4px 4px 0 0;
+}
+
+.comparison-totals {
+  background: rgba(0, 160, 98, 0.03);
+  margin-top: 0.5rem;
+  border-top: 2px solid var(--emerald-primary);
+  border-bottom: none;
+}
+
+.comparison-col-label {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--charcoal);
+}
+
+.comparison-col {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.9375rem;
+  color: var(--charcoal);
+  text-align: center;
+}
+
+.stacked-value {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.value-main {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+  display: block;
+}
+
+.value-sub {
+  font-size: 0.8125rem;
+  color: var(--soft-grey);
+  font-weight: 400;
+  display: block;
+}
+
+.comparison-col.highlight .value-sub {
+  color: var(--emerald-dark);
+}
+
+.comparison-col.difference .value-sub {
+  font-weight: 500;
+}
+
+.comparison-col.highlight {
+  color: var(--emerald-primary);
+  font-weight: 600;
+}
+
+.comparison-col.difference {
+  font-weight: 600;
+}
+
+.comparison-col.difference.positive {
+  color: var(--emerald-primary);
+}
+
+.comparison-col.difference.negative {
+  color: var(--error-red);
+}
+
+/* Results Specific Styles */
+#results {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+
+#results.results-visible {
+  display: block;
+}
+
+#results.results-fade-in {
+  opacity: 1;
+}
+
+#results h4 {
+  font-family: 'Louize', serif;
+  color: var(--emerald-primary);
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  font-size: 2rem;
+}
+
+/* Result Cards */
+#results .card-body h6 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft-grey);
+  font-weight: 500;
+}
+
+#results .card-body h5 {
+  font-family: 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--charcoal);
+  font-weight: 500;
+  margin-top: var(--spacing-xs);
+}
+
+#results .card-body h3,
+#results .card-body h2 {
+  font-family: 'Louize', serif;
+  color: var(--emerald-primary);
+  font-weight: normal;
+  margin-top: var(--spacing-sm);
+}
+
+#results .bg-success.card h5,
+#results .bg-success.card h2,
+#results .bg-success.card p {
+  color: var(--warm-white) !important;
+}
+
+.row.g-3 {
+  row-gap: var(--spacing-md);
+  column-gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - CALCULATOR
+   ============================================ */
+
+@media (max-width: 768px) {
+  .hero-result-value {
+    font-size: 2.25rem;
+  }
+
+  .hero-result-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .price-comparison {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .price-arrow {
+    transform: rotate(90deg);
+  }
+
+  .comparison-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .comparison-header {
+    display: none;
+  }
+
+  .comparison-col-label::after {
+    content: ':';
+    margin-right: 0.5rem;
+  }
+
+  .comparison-col {
+    text-align: center;
+    padding-left: 0;
+    position: relative;
+  }
+
+  .comparison-col .stacked-value {
+    padding-left: 0;
+  }
+
+  .comparison-col:not(.highlight):not(.difference)::before {
+    content: 'Your Calculation:';
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soft-grey);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .comparison-col.highlight::before {
+    content: 'Data-Driven Optimized:';
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soft-grey);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .comparison-col.difference {
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .comparison-col.difference .stacked-value {
+    padding-left: 0;
+  }
+
+  .comparison-col.difference:not(.positive):not(.negative)::before,
+  .comparison-col.difference.positive::before,
+  .comparison-col.difference.negative::before {
+    content: 'Difference:';
+    display: block;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--soft-grey);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .comparison-col.difference .comparison-col.difference::before {
+    display: none;
+  }
+
+  .comparison-col.difference .stacked-value {
+    align-items: center;
+  }
+
+  .market-intelligence-card,
+  .comparison-card {
+    padding: 1.5rem;
+  }
+
+  .calculator-form-wrapper form > .row {
+    margin: 1rem;
+  }
+
+  .calculator-form-wrapper .text-center {
+    padding: 1.5rem 1.5rem 2rem;
+    margin: 0 1rem 1rem;
+  }
+
+  .form-input-wrapper {
+    border-right: none !important;
+  }
+
+  .form-input-wrapper:not(:last-child) {
+    border-bottom: 1px solid #E8E4DF !important;
+  }
+
+  .form-group-inline {
+    padding: 2rem 1.5rem;
+  }
+
+  .form-control-inline {
+    font-size: 1.125rem;
+  }
+
+  .btn-calculate {
+    padding: 1rem 3rem;
+    font-size: 0.8125rem;
+  }
+
+  .results-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .calculator-form-wrapper {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.03);
+  }
+
+  .calculator-form-wrapper form > .row {
+    margin: 0.75rem;
+  }
+
+  .calculator-form-wrapper .text-center {
+    padding: 1.25rem 1rem 1.5rem;
+    margin: 0 0.75rem 0.75rem;
+  }
+
+  .form-group-inline {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .form-control-inline {
+    font-size: 1.0625rem;
+  }
+
+  .form-label-inline {
+    font-size: 0.6875rem;
+  }
+
+  .btn-calculate {
+    padding: 0.9375rem 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+  }
+
+  #results .card-body h3 {
+    font-size: 1.5rem;
+  }
+}
+

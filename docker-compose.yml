@@ -1,0 +1,44 @@
+services:
+  # MongoDB Service
+  mongodb:
+    image: mongo:latest
+    container_name: emerald-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=emerald_yield_calculator
+    networks:
+      - emerald-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Node.js Application Service
+  app:
+    build: .
+    container_name: emerald-app
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/emerald_yield_calculator
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - ./src:/app/src
+      - ./ml:/app/ml
+    networks:
+      - emerald-network
+    restart: unless-stopped
+
+networks:
+  emerald-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

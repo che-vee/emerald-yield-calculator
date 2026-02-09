@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <h1 class="hero-title">SIMULATION DASHBOARD</h1>
+      <p class="hero-subtitle">View and manage all rental yield calculations</p>
+    </div>
+  </section>
+
+  <!-- Dashboard Content -->
+  <main class="container calculator-section">
+    <!-- Search Bar and Stats Row -->
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-8">
+        <div class="admin-search-wrapper">
+          <div class="search-container">
+            <i class="bi bi-search search-icon"></i>
+            <input 
+              type="text" 
+              class="form-control search-input" 
+              id="searchInput" 
+              placeholder="Search by email address..."
+              aria-label="Search simulations by email address"
+              aria-describedby="search-description">
+            <span id="search-description" class="visually-hidden">Type to filter simulations by email address</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4 text-lg-end text-center mt-3 mt-lg-0">
+        <div class="d-flex justify-content-lg-end justify-content-center gap-3 align-items-center">
+          <button id="exportBtn" class="btn-export" title="Export to CSV" aria-label="Export all simulations to CSV file">
+            <i class="bi bi-download" aria-hidden="true"></i>
+            <span>Export CSV</span>
+          </button>
+          <div class="total-simulations-badge">
+            <span class="badge-label">Total Simulations</span>
+            <span class="badge-count" id="totalSimulations">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Table View -->
+    <div class="table-responsive desktop-view">
+      <table class="table table-hover admin-table" role="table" aria-label="Simulations data table">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Email</th>
+            <th scope="col">Purchase Price</th>
+            <th scope="col">Monthly Rent</th>
+            <th scope="col">Recommended</th>
+            <th scope="col">Annual Fee</th>
+            <th scope="col">Year 1</th>
+            <th scope="col">Year 2</th>
+            <th scope="col">Year 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Simulations will be dynamically loaded here -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Mobile Card View -->
+    <div class="mobile-view" role="region" aria-label="Simulations list">
+      <!-- Simulations will be dynamically loaded here -->
+    </div>
+
+  </main>
+  
+  <%- include('partials/footer') %>
+  
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  
+  <!-- Admin JavaScript -->
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

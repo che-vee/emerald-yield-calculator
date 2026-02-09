@@ -1,0 +1,55 @@
+{
+  "type": "MultivariateLinearRegression",
+  "purpose": "Predict average daily rate for short-term rentals",
+  "version": "1.0.0",
+  "weights": [
+    [
+      2.9523114721229025
+    ],
+    [
+      0.8319959198356344
+    ],
+    [
+      -0.1844836110635697
+    ],
+    [
+      11.612368888183482
+    ]
+  ],
+  "metadata": {
+    "trainedOn": "2026-02-08T23:56:31.373Z",
+    "uniqueProperties": 50,
+    "rawDataRows": 36500,
+    "timeSeriesAggregated": true,
+    "aggregationMethod": "average daily rate per property",
+    "r2Score": 0.9954,
+    "meanAbsoluteError": 5.61,
+    "rmse": 6.55,
+    "features": [
+      "surface_m2",
+      "bedrooms",
+      "location_score"
+    ],
+    "target": "avg_daily_rate",
+    "currency": "EUR",
+    "dataRange": {
+      "surface_m2": {
+        "min": 20,
+        "max": 119
+      },
+      "bedrooms": {
+        "min": 1,
+        "max": 4
+      },
+      "location_score": {
+        "min": 6.1,
+        "max": 10
+      },
+      "avg_daily_rate": {
+        "min": 66.24520547945205,
+        "max": 364.14931506849314,
+        "mean": 213.83621917808222
+      }
+    }
+  }
+}
