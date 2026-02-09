@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const annualFee = parseFloat(annualFeeInput.value);
     const email = emailInput.value;
     const surfaceArea = parseFloat(surfaceAreaInput.value);
-    const bedrooms = parseInt(bedroomsInput.value);
+    const bedrooms = parseFloat(bedroomsInput.value);
     const locationScore = parseFloat(locationScoreInput.value);
 
     if (
@@ -166,13 +166,25 @@ document.addEventListener("DOMContentLoaded", function () {
         surfaceArea > 1000 ||
         !Number.isInteger(surfaceArea),
     );
-    validateField(
-      bedroomsInput,
+
+    const isBedroomsInvalid =
       isNaN(bedrooms) ||
-        bedrooms < 1 ||
-        bedrooms > 10 ||
-        !Number.isInteger(bedrooms),
-    );
+      bedrooms < 1 ||
+      bedrooms > 10 ||
+      !Number.isInteger(bedrooms);
+    validateField(bedroomsInput, isBedroomsInvalid);
+
+    const bedroomsFeedback =
+      bedroomsInput.parentElement.querySelector(".invalid-feedback");
+    if (isBedroomsInvalid && bedroomsFeedback) {
+      if (isNaN(bedrooms) || bedrooms < 1 || bedrooms > 10) {
+        bedroomsFeedback.textContent =
+          "Please enter a whole number between 1 and 10";
+      } else {
+        bedroomsFeedback.textContent =
+          "Please enter a whole number (no decimals)";
+      }
+    }
     validateField(
       locationScoreInput,
       !locationScore ||
